@@ -25,6 +25,41 @@ Research done on 16 December 2026. The "read" column says how much of each sourc
 | ["Can You Make It Sound Like You?"](https://arxiv.org/html/2604.24444), ACL 2026 | Part, plus extracts | People who post-edited LLM drafts moved them toward their own style, but the drafts stayed closer to LLM text |
 | [Agarwal et al., homogenising toward Western styles](https://arxiv.org/abs/2409.11360), CHI 2025 | Search extracts | AI suggestions moved Indian participants toward American style. Basis for keeping dialect intact |
 
+## Test data for the checker
+
+The [HAP-E corpus](https://huggingface.co/datasets/browndw/human-ai-parallel-corpus) from Reinhart et al. pairs human texts with continuations by GPT-4o and Llama 3. `scripts/check.py` was adjusted on a sample of 4,800 texts, then run on a second sample of 3,000 that may overlap slightly. In essays, blogs and news the widest gaps between tuned models and people were in even sentence length, tacked-on "-ing" analysis, stock words, worn metaphors and inflated significance. Groups of three separated them poorly in the first sample (1.5 times the human rate) and better in the second (6 times).
+
+## Detector tests
+
+The rewrites were made by Claude while developing this skill, so these are small, informal checks.
+
+**ZeroGPT**, 16 December 2026, one short excerpt per text:
+
+| Starting text | As it started | After a full rewrite |
+|---|---|---|
+| GPT-4o-mini news article (HAP-E) | 100% | 100% |
+| GPT-4o-mini academic text (HAP-E) | 100% | 100% |
+| Two LinkedIn-style posts written by Claude | 100%, 100% | not rewritten |
+| Newspaper article by people, 2004 (HAP-E) | 0% | 0% |
+| Student's blog post (HAP-E) | 0% | 0% |
+| Travel blog post (HAP-E) | 0% | 45% |
+
+The travel post scored 0% when it was edited again with the author's own sentences kept. One of the LinkedIn-style posts first showed 0%, then 100% on two repeats; the first reading may have been left over from the previous text. The rule to keep the user's own sentences comes from this test.
+
+**[Desklib AI text detector v1.01](https://huggingface.co/desklib/ai-text-detector-v1.01)**, run locally on the same day. On HAP-E blogs, news and academic texts it scored 34 of 36 human texts below 50% and 34 of 36 GPT-4o texts above 50%. It was not checked on known Claude text, and it gave 1.7% to a post written entirely by Claude, so low scores on Claude's rewrites may mean that it misses Claude's writing.
+
+| Text | Original | Full rewrite | Author's sentences kept |
+|---|---|---|---|
+| Hiking blog | 0.8% | 29.4% | 2.8% |
+| Theme park blog | 0.8% | 4.9% | 0.3% |
+| Travel essay | 18.0% | 0.4% | 3.5% |
+| Wedding travel blog | 0.4% | 3.1% | 0.6% |
+| Student's blog | 0.3% | 3.3% | 0.3% |
+| GPT-4o-mini news article | 100% | 2.6% | |
+| GPT-4o-mini academic text | 100% | 17.7% | |
+
+The two posts written by Claude scored 52.6% and 1.7%. ZeroGPT gave 100% to both posts and to both rewritten GPT-4o-mini texts.
+
 ## Detection tools
 
 | Source | Read | What it contributed |

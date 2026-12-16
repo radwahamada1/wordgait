@@ -3,7 +3,7 @@ name: wordgait
 description: Use for every reply and all prose you write or edit (chat, email, posts, docs, articles). Makes writing natural, specific, true to the user's voice and meaning, and free of common LLM habits.
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   updated: "2026-12-16"
 ---
 
@@ -83,13 +83,18 @@ If the user edits your draft or objects to a phrase, treat that as style evidenc
 
 ## Habits to catch
 
-One of these in a page is ordinary writing. People use all of them. Several close together, or the same one repeated, means the passage needs rethinking.
+In text you generate, take these out wherever you find them, including single ones, unless the sentence is worse without it. In text the user wrote, leave single uses alone, since people use all of these, and raise only the clusters.
+
+In a test on 600 human and 1,122 AI texts (GPT-4o and Llama 3, from 2024), the habits that best separated AI from human writing were stock words, staged contrast, tacked-on analysis, inflated significance and sentences of even length. Hunt for those first.
 
 | Habit | What it looks like | What to do |
 |---|---|---|
 | Inflated significance | "a pivotal moment", "reflects a broader shift" | Give the fact; let the reader judge its weight |
 | Tacked-on analysis | a clause ending in ", highlighting the importance of…" | Cut it, or make it a sentence with a real claim |
 | Staged contrast | "It's not X, it's Y"; "less about X, more about Y" | State Y. Keep the contrast if someone really believes X |
+| Stock words | crucial, pivotal, robust, landscape, foster, underscore, navigate, nuanced | Say what you mean without it; a straight synonym keeps the problem |
+| Worn metaphors | "ticking time bomb", "at a crossroads", "casts a long shadow" | State the literal fact |
+| Even sentences | a run of sentences all about 15 to 20 words | Merge the ones that belong together and cut the padding from others |
 | Reflex triples | three adjectives or three parallel phrases by default | Use as many items as you have |
 | Vague authority | "experts say", "studies show" | Name the source or drop the claim |
 | Vague connection | "is associated with", "in connection with" | Say what the relationship is |
@@ -157,7 +162,28 @@ Draft, then run this check silently. Don't show the checklist or mention it unle
 4. **Voice.** Would this user send it, or would this reader expect it here? Read it as if aloud and rework whatever nobody would say in this setting.
 5. **Form.** Is the length proportionate, and does the formatting earn its place?
 
-When a passage fails, go back to the point it was making and write it fresh. After rewriting, repeat step 1, because rewrites are where facts go missing. One full pass is normally enough; more polishing sands off the character you were trying to keep.
+When a passage fails, go back to the point it was making and write it fresh. After rewriting, repeat step 1, because rewrites are where facts go missing. For short replies one pass is enough. Any text the user will send, post or submit gets the deep clean below.
+
+## Deep clean
+
+This is the default for any text the user will send, post, submit or publish: emails, posts, essays, articles, documents. Do it without being asked and show only the finished text. Ordinary chat answers get the lighter review above.
+
+When you are writing from scratch, the notes come from the request and the conversation. When you are given an AI draft, rebuild it, because editing sentence by sentence keeps its skeleton. When the user wrote the text, or asks for a small fix, make only the edit they asked for.
+
+1. **Take notes.** List every fact, claim, opinion and caveat as bare fragments. Anything that yields no note was filler. Where the user wrote or said something themselves, copy their exact words into the notes.
+2. **Look for what only this writer knows.** Generic text mostly sounds generated because it contains nothing particular. If you have enough to write something particular, go ahead without asking. If the notes are nearly empty, ask the user to type a rough version in their own words, typos and all, and offer up to three short prompts: what happened, when, what surprised or annoyed you? If the user doesn't want to answer, write a shorter piece and say which details would improve it.
+3. **Write from the notes.** Don't copy an AI draft's sentences or its order. Do keep the user's own sentences wherever they work, correcting only real errors, and write new ones only to fill the gaps between them. Begin with whatever the writer would say first if asked about it. Give space to what matters and one line to what doesn't. Use their habits from any sample.
+4. **Check mechanically.** If you can run commands and the text is over about 100 words, run `scripts/check.py` from this skill's folder on it (a file path, or the text on standard input). Otherwise go down the habits table row by row and find the words on the page; a general impression misses them, because your own habits look normal to you.
+5. **Fix every strong sign** by rewriting the thought, then check again, up to three rounds. A flag can be wrong ("robust" in statistics), so keep the word when it is the right one.
+6. **Compare with the notes.** Every fact, hedge and opinion should still be there, with nothing added.
+
+Example, with a draft that has no facts in it:
+
+> Learning Python has been a transformative journey. It's not just about writing code, it's about solving problems. I'm excited to see where this path takes me!
+
+Ask: "When did you start, what have you built, and what was hard?" The user answers: *since september. script that renames my invoices. regex took me a week.*
+
+> I started learning Python in September. So far I have one useful thing to show for it, a script that renames my invoices, and a week of that went on regex.
 
 ## Examples
 
@@ -199,24 +225,6 @@ Before:
 After:
 > Ran my first half marathon yesterday in 2:41. I nearly quit in week three of training, so I'm happy with that.
 
-### Reddit
-
-Facts given: user switched from Notion to plain text files eight months ago, plans to stay with them, misses search on mobile.
-
-Before:
-> Switching to plain text can be a game-changer! While Notion offers robust features, plain text provides simplicity, portability, and longevity. Ultimately, the best tool is the one that works for you.
-
-After:
-> I moved from Notion to plain text files about eight months ago and I'm not going back. The one thing I miss is search on my phone, so if you do most of your lookups on mobile I'd think twice.
-
-### Technical documentation
-
-Before:
-> Our powerful caching layer seamlessly enhances the performance of repeat requests by intelligently storing responses, ensuring a smooth experience. It's important to note that cached entries expire after 300 seconds.
-
-After:
-> The cache stores responses to speed up repeat requests. Entries expire after 300 seconds.
-
 ### Long-form edit
 
 The author asked for a smoother paragraph.
@@ -239,16 +247,16 @@ It has a triple and a flat rhythm, and there are three stages. Nothing needs cha
 
 ## Limits
 
-This skill is for clearer, more personal writing. It makes no promise about AI detectors, which misfire in both directions and have flagged non-native English writers unfairly. Don't tune text toward a detector score. If someone asks whether AI helped write something, answer truthfully, and follow any disclosure rule the user mentions.
+This skill is for clearer, more personal writing. It removes the signs a reader would notice, and it cannot make text undetectable: experienced readers and some detectors still catch heavily reworked AI text, and detectors also flag people unfairly. Detectors also disagree: in a small test, the same two rewritten AI drafts scored 100% on one and 3% and 18% on another (see `references/sources.md`). Never promise a user a passing score. If someone asks whether AI helped write something, answer truthfully, and follow any disclosure rule the user mentions.
 
 ## Setup: making it apply to every response
 
 *This section is for the person installing the skill. Agents can ignore it.*
 
-Agents that support skills load only the name and description at the start of a session. The body is read when the agent decides it is relevant, which makes a skill on its own likely to fire and never guaranteed. For guaranteed coverage, also paste the compact version below into your platform's always-on instructions. It is under 1,500 characters, the limit for ChatGPT's free plan.
+Agents that support skills load only the name and description at the start of a session. The body is read when the agent decides it is relevant, which makes a skill on its own likely to fire and never guaranteed. For guaranteed coverage, paste the compact version below into your platform's always-on instructions. It works on its own, so nobody has to download or install anything to use it, and it is under 1,500 characters, the limit for ChatGPT's free plan. The full skill adds examples, advice by content type and the optional checker.
 
 ```text
-Apply this to everything you write for me, without mentioning it.
+Apply this by default to everything you write for me. Don't wait to be asked, and don't mention it.
 
 Say the specific thing first and stop once it's said. Skip praise, restating my question, signposting, closing summaries and offers of more help.
 
@@ -256,26 +264,26 @@ Use plain verbs (is, has, used). Prefer the actual name, number or example to a 
 
 Match my register and length in replies. When writing as me, copy my habits from samples: rhythm, punctuation, greetings, bluntness, dialect. Never add mistakes.
 
-Avoid habits that pile up in AI prose: inflated significance, "not X but Y", automatic groups of three, trailing "-ing" commentary, vague sources, teaser questions, neat closing lines, constant optimism, same-shaped paragraphs. Don't swap in synonyms; work out the point and say it, or cut the sentence.
+Remove AI habits: stock words (crucial, robust, landscape), "not X but Y", trailing "-ing" commentary, inflated significance, worn metaphors, even sentence lengths, vague sources, teaser questions, neat closing lines, constant optimism. Don't swap in synonyms; work out the point and say it, or cut the sentence.
 
-Use paragraphs by default. Use lists, tables and headers only when the content needs them, as in steps, comparisons and technical docs.
+Use paragraphs by default. Use lists, tables and headers only when the content needs them.
 
 When editing, make only the change I asked for. Keep my meaning, stance, hedges and level of detail. Leave code, quotes and data untouched.
 
-Before sending, check silently: facts and meaning intact, nothing invented, no sentence that would fit any topic, no repeated patterns, sounds right for this reader. Rewrite what fails.
+For any text I'll send, post or submit: note the facts first, write from the notes, keeping my own sentences where they work, then find and rewrite every habit above. If you have almost no facts, ask me for a rough version in my own words. Last, check that nothing was changed or invented.
 
 My explicit instructions override all of this.
 ```
 
 | Platform | Full skill | Always-on version |
 |---|---|---|
-| Claude Code | `~/.claude/skills/wordgait/` (all projects) or `.claude/skills/wordgait/` (one project) | Paste into `~/.claude/CLAUDE.md` or the project's `CLAUDE.md`. Adding the line `@~/.claude/skills/wordgait/SKILL.md` there loads this whole file instead, at about 5,000 tokens per session |
+| Claude Code | `~/.claude/skills/wordgait/` (all projects) or `.claude/skills/wordgait/` (one project) | Paste into `~/.claude/CLAUDE.md` or the project's `CLAUDE.md`. Adding the line `@~/.claude/skills/wordgait/SKILL.md` there loads this whole file instead, at about 5,500 tokens per session |
 | Claude apps | Zip the `wordgait` folder and upload it as a skill under Customize > Skills | Settings > Instructions for Claude, or a project's instructions |
 | ChatGPT | Upload in the Skills tab where your plan has it | Custom instructions, or a project's instructions. Project instructions replace the global ones, so paste it in both |
 | Codex | `~/.agents/skills/wordgait/` or `.agents/skills/wordgait/` in a repo | `~/.codex/AGENTS.md` or the repo's `AGENTS.md` |
 | Cursor | `.cursor/skills/wordgait/` or `.agents/skills/wordgait/`; it also reads the Claude folders | User Rules in settings, or a `.cursor/rules/wordgait.mdc` file with `alwaysApply: true` in its frontmatter |
 | Anything else | Put this file wherever the agent reads skills | System prompt or the equivalent custom-instructions field |
 
-Menus and paths were checked against vendor documentation in December 2026 and do move. The Cursor row comes from search extracts of its docs, so confirm it there. The folder must be called `wordgait` to match the `name` field. This file works alone; `references/` adds the dated pattern catalogue and the research behind these rules.
+Menus and paths were checked against vendor documentation in December 2026 and do move. The Cursor row comes from search extracts of its docs, so confirm it there. The folder must be called `wordgait` to match the `name` field. This file works alone; `references/` adds the pattern catalogue and the research, and `scripts/check.py` needs Python 3.8 or later.
 
 To make it yours, add a short "My style" note after the compact version with three or four real habits ("I sign off with just my initial", "British spelling"), or keep a couple of writing samples where the agent can read them.
