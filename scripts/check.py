@@ -44,11 +44,11 @@ RULES = [
     ("dressed-up verb", 1, r"\b(utili[sz](?:e|es|ed|ing)|facilitat(?:e|es|ed|ing)|boasts?|endeavou?rs?|commenc(?:e|es|ed|ing))\b"),
     ("generic advice", 1, r"\b(?:a (?:wide|broad|diverse) (?:range|variety|array) of|a variety of|there are (?:many|several|a few) (?:different )?(?:reasons|factors|ways|things)|can vary depending on|depending on (?:a (?:number|variety) of|your specific))\b"),
     ("bold lead-in bullet", 1, r"^\s*(?:[-*•]|\d+\.)\s+\*\*[^*]+\*\*"),
-    ("emoji marker", 1, r"^\s*(?:[-*#]+\s*)?[\U0001F300-\U0001FAFF☀-➿]"),
+    ("emoji marker", 1, r"^\s*(?:[-*#]+\s*)?[\U0001F300-\U0001FAFF\u2600-\u27bf]"),
 ]
 RULES = [(k, w, re.compile(p, re.I | re.M)) for k, w, p in RULES]
 TRIPLE = re.compile(r"\b[\w'-]+(?: [\w'-]+)?, [\w'-]+(?: [\w'-]+)?,? and [\w'-]+", re.I)
-INVISIBLE = {"​", "‌", "‍", "⁠", "﻿", "­", " "}
+INVISIBLE = {"\u200b", "\u200c", "\u200d", "\u2060", "\ufeff", "\u00ad", "\u202f"}
 
 
 def blank(match):
@@ -78,7 +78,7 @@ def check(text):
 
     for i, ch in enumerate(raw.replace("\r\n", "\n")):
         # Joiners are legitimate inside emoji and in scripts such as Arabic.
-        if ch in INVISIBLE and not (ch in "‌‍" and not raw.isascii()):
+        if ch in INVISIBLE and not (ch in "\u200c\u200d" and not raw.isascii()):
             found.append({"line": raw.count("\n", 0, i) + 1, "kind": "invisible character",
                           "weight": 2, "text": unicodedata.name(ch, hex(ord(ch)))})
 
