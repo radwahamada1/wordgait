@@ -210,17 +210,12 @@ For Codex, use `~/.agents/skills/wordgait` as the destination. Other platforms a
 ## How it works
 
 ```mermaid
-flowchart TD
-    A[You ask for a text] --> B[Note the facts you gave]
-    B --> C{Enough to write from?}
-    C -- No --> D[Ask you for a rough version]
-    D --> B
-    C -- Yes --> E[Write from the notes,<br>keeping your own sentences]
-    E --> F{Any AI habits left?}
-    F -- Yes --> G[Work out the point<br>and say it again]
-    G --> F
-    F -- No --> H[Check every fact again]
-    H --> I[You get the text]
+flowchart LR
+    A[Note your facts] --> B[Write from them]
+    B --> C[Take out AI habits]
+    C --> D[Check the facts again]
+    A -. too few? .-> E[Ask you for a<br>rough version]
+    E -.-> A
 ```
 
 That is the route for anything you'll send, post or submit. Ordinary chat replies get a lighter check.
