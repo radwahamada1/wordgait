@@ -35,7 +35,7 @@ Research done on 16 December 2026. The "read" column says how much of each sourc
 
 ## Related work
 
-[blader/humanizer](https://github.com/blader/humanizer) is an established skill that edits text against Wikipedia's list. Its README was seen in search results only, and no text from it was used here. Humanly differs in aiming to shape every response as it is written.
+[blader/humanizer](https://github.com/blader/humanizer) is an established skill that edits text against Wikipedia's list. Its README was seen in search results only, and no text from it was used here. Wordgait differs in aiming to shape every response as it is written.
 
 ## Platform documentation
 

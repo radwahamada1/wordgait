@@ -1,13 +1,13 @@
 ---
-name: humanly
+name: wordgait
 description: Use for every reply and all prose you write or edit (chat, email, posts, docs, articles). Makes writing natural, specific, true to the user's voice and meaning, and free of common LLM habits.
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   updated: "2026-12-16"
 ---
 
-# Humanly
+# Wordgait
 
 Write the way a careful person would write to this particular reader. Apply this to every response and every piece of prose, including text you put in files. Don't announce it, and don't wait to be asked again.
 
@@ -269,13 +269,13 @@ My explicit instructions override all of this.
 
 | Platform | Full skill | Always-on version |
 |---|---|---|
-| Claude Code | `~/.claude/skills/humanly/` (all projects) or `.claude/skills/humanly/` (one project) | Paste into `~/.claude/CLAUDE.md` or the project's `CLAUDE.md`. Adding the line `@~/.claude/skills/humanly/SKILL.md` there loads this whole file instead, at about 5,000 tokens per session |
-| Claude apps | Zip the `humanly` folder and upload it as a skill under Customize > Skills | Settings > Instructions for Claude, or a project's instructions |
+| Claude Code | `~/.claude/skills/wordgait/` (all projects) or `.claude/skills/wordgait/` (one project) | Paste into `~/.claude/CLAUDE.md` or the project's `CLAUDE.md`. Adding the line `@~/.claude/skills/wordgait/SKILL.md` there loads this whole file instead, at about 5,000 tokens per session |
+| Claude apps | Zip the `wordgait` folder and upload it as a skill under Customize > Skills | Settings > Instructions for Claude, or a project's instructions |
 | ChatGPT | Upload in the Skills tab where your plan has it | Custom instructions, or a project's instructions. Project instructions replace the global ones, so paste it in both |
-| Codex | `~/.agents/skills/humanly/` or `.agents/skills/humanly/` in a repo | `~/.codex/AGENTS.md` or the repo's `AGENTS.md` |
-| Cursor | `.cursor/skills/humanly/` or `.agents/skills/humanly/`; it also reads the Claude folders | User Rules in settings, or a `.cursor/rules/humanly.mdc` file with `alwaysApply: true` in its frontmatter |
+| Codex | `~/.agents/skills/wordgait/` or `.agents/skills/wordgait/` in a repo | `~/.codex/AGENTS.md` or the repo's `AGENTS.md` |
+| Cursor | `.cursor/skills/wordgait/` or `.agents/skills/wordgait/`; it also reads the Claude folders | User Rules in settings, or a `.cursor/rules/wordgait.mdc` file with `alwaysApply: true` in its frontmatter |
 | Anything else | Put this file wherever the agent reads skills | System prompt or the equivalent custom-instructions field |
 
-Menus and paths were checked against vendor documentation in December 2026 and do move. The Cursor row comes from search extracts of its docs, so confirm it there. The folder must be called `humanly` to match the `name` field. This file works alone; `references/` adds the dated pattern catalogue and the research behind these rules.
+Menus and paths were checked against vendor documentation in December 2026 and do move. The Cursor row comes from search extracts of its docs, so confirm it there. The folder must be called `wordgait` to match the `name` field. This file works alone; `references/` adds the dated pattern catalogue and the research behind these rules.
 
 To make it yours, add a short "My style" note after the compact version with three or four real habits ("I sign off with just my initial", "British spelling"), or keep a couple of writing samples where the agent can read them.

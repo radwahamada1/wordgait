@@ -1,4 +1,8 @@
-# Humanly
+<img src="logo.svg" width="96" alt="Wordgait logo">
+
+# Wordgait
+
+Your gait is how you walk, and people can recognize you by it. Wordgait is the same idea for your words.
 
 A skill that helps AI agents write like a careful person would: specific, in your voice, and without the usual LLM habits. It covers chat replies, email, LinkedIn and Reddit posts, technical docs, and long-form writing.
 
@@ -33,10 +37,10 @@ It isn't a detector-evasion tool and makes no claim about AI detection scores.
 For Claude Code, clone it into your personal skills folder:
 
 ```sh
-git clone https://github.com/radwahamada1/humanly ~/.claude/skills/humanly
+git clone https://github.com/radwahamada1/wordgait ~/.claude/skills/wordgait
 ```
 
-For Codex, use `~/.agents/skills/humanly` as the destination. For the Claude apps, zip the `humanly` folder and upload it as a skill. Other platforms are covered in the [setup table](SKILL.md#setup-making-it-apply-to-every-response).
+For Codex, use `~/.agents/skills/wordgait` as the destination. For the Claude apps, zip the `wordgait` folder and upload it as a skill. Other platforms are covered in the [setup table](SKILL.md#setup-making-it-apply-to-every-response).
 
 ### Make it apply to every reply
 
@@ -52,7 +56,7 @@ Agents load a skill only when they judge it relevant. To have the rules active a
 
 ## Status
 
-Version 1.0.0. The format and size limits have been checked, but the skill has not been benchmarked on live agents. Reports of replies that still sound generated are welcome as issues, ideally with the prompt and the output.
+Version 1.1.0. Version 1.0.0 was published as "Humanly"; only the name and logo changed. The format and size limits have been checked, but the skill has not been benchmarked on live agents. Reports of replies that still sound generated are welcome as issues, ideally with the prompt and the output.
 
 ## License
 
