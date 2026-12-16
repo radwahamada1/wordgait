@@ -14,8 +14,8 @@ Your gait is how you walk, and people can recognize you by it. This is the same 
 <a href="#questions">Questions</a>
 </p>
 
-<p align="center"><a href="demo/wordgait.mp4"><img src="docs/preview.gif" width="480" alt="Wordgait crosses out four empty sentences in an AI email, then writes a new one from the facts the user gave"></a><br>
-<sub><a href="demo/wordgait.mp4">Watch the full video, 46 seconds with sound.</a></sub></p>
+<p align="center"><a href="demo/wordgait.mp4?raw=true"><img src="docs/preview.gif" width="480" alt="Wordgait crosses out four empty sentences in an AI email, then writes a new one from the facts the user gave"></a><br>
+<sub><a href="demo/wordgait.mp4?raw=true">Download the full video</a> (46 seconds with sound, 2 MB)</sub></p>
 
 Wordgait is a free skill for Claude, Claude Code, ChatGPT, Codex, Cursor and other AI agents that read skills or custom instructions. You paste one short text into your AI's settings, and it covers everything the AI writes for you after that.
 
